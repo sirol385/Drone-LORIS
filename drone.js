@@ -397,6 +397,12 @@ emailjs.init("Ub_at3ouUOuAMnsQH");
 document.getElementById('contact-form').addEventListener('submit', function(e) {
     e.preventDefault();
     const status = document.getElementById('contact-status');
+        if (typeof grecaptcha === 'undefined' || !grecaptcha.getResponse()) {
+        status.textContent = "Veuillez cocher le captcha.";
+        status.classList.add('show');
+        setTimeout(() => status.classList.remove('show'), 5000);
+        return;
+    }
     status.textContent = "Envoi en cours...";
     this.elements.time.value = new Date().toLocaleString('fr-FR');
     emailjs.sendForm('drone-loris', 'drone-loris', this)
@@ -408,7 +414,7 @@ document.getElementById('contact-form').addEventListener('submit', function(e) {
             setTimeout(() => status.classList.remove('show'), 5000);
         })
         .catch(() => {
-            status.textContent = "Erreur, réessaie.";
+            status.textContent = "Une erreur est survenue, veuillez réessayer.";
             status.classList.add('show');
             grecaptcha.reset();
             setTimeout(() => status.classList.remove('show'), 5000);
