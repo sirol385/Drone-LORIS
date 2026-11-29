@@ -398,16 +398,19 @@ document.getElementById('contact-form').addEventListener('submit', function(e) {
     e.preventDefault();
     const status = document.getElementById('contact-status');
     status.textContent = "Envoi en cours...";
+    this.elements.time.value = new Date().toLocaleString('fr-FR');
     emailjs.sendForm('drone-loris', 'drone-loris', this)
         .then(() => {
             status.textContent = "Message envoyé !";
             status.classList.add('show');
             this.reset();
+            grecaptcha.reset();
             setTimeout(() => status.classList.remove('show'), 5000);
         })
         .catch(() => {
             status.textContent = "Erreur, réessaie.";
             status.classList.add('show');
+            grecaptcha.reset();
             setTimeout(() => status.classList.remove('show'), 5000);
     });
 });

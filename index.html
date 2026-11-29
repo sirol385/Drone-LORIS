@@ -11,6 +11,7 @@
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Josefin+Sans:wght@100;300;400&display=swap"
         rel="stylesheet" />
         <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body>
     <nav id="navbar">
@@ -102,7 +103,7 @@
                     <span class="card-num">02</span>
                     <div class="card-body"><span class="card-region">Vendée</span>
                         <h3 class="card-title">Festival - Au Son de l'Yon</h3>
-                        <div class="card-badges"><span class="badge v">10 vidéos</span><span
+                        <div class="card-badges"><span class="badge v">8 vidéos</span><span
                                 class="badge p">Photos</span></div>
                     </div>
                 </div>
@@ -158,7 +159,7 @@
                 </div>
             </article>
             <article class="lieu-card" tabindex="0" onclick="goLieu('talmontsthilaire')">
-                <div class="card-inner" style="--bg-img:url('https://i.ytimg.com/vi/SM-nADv9tDk/hqdefault.jpg');">
+                <div class="card-inner" style="--bg-img:url('https://i.ytimg.com/vi/s9PUbMD1HYg/hqdefault.jpg');">
                     <span class="card-num">08</span>
                     <div class="card-body"><span class="card-region">Vendée</span>
                         <h3 class="card-title">Talmont-Saint-Hilaire</h3>
@@ -182,9 +183,11 @@
         <div class="contact-inner">
     <h2 class="contact-title">Me contacter</h2>
     <form id="contact-form" class="contact-form">
-        <input type="text" name="from_name" placeholder="Votre nom" required>
-        <input type="email" name="from_email" placeholder="Votre email" required>
+    <input type="text" name="name" placeholder="Votre nom" required>
+    <input type="email" name="email" placeholder="Votre email" required>
+    <input type="hidden" name="time">
         <textarea name="message" placeholder="Votre message" rows="5" required></textarea>
+        <div class="g-recaptcha" data-sitekey="TA_SITE_KEY" data-theme="dark"></div>
         <button type="submit" class="contact-submit">Envoyer</button>
         <p id="contact-status"></p>
     </form>
@@ -256,7 +259,7 @@
             Diffusion : Cloudflare Inc, 101 Townsend Street, San Francisco, CA 94107, États-Unis.<br>
             Nom de domaine : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
             <p class="legal-text">Ce site ne collecte aucune donnée personnelle ni aucun cookie de suivi. GitHub, Cloudflare et YouTube peuvent traiter votre adresse IP pour le fonctionnement et la sécurité du site.</p>
-            <p class="legal-text maj-line">Site web et mentions légales mis à jour le <b>08/11/2026</b>.</p>
+            <p class="legal-text maj-line">Site web et mentions légales mis à jour le <b>29/11/2026</b>.</p>
         </div>
     </div>
   <script src="drone.js"></script>
